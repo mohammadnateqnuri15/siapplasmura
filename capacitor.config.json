@@ -1,0 +1,11 @@
+{
+  "appId": "id.lasmura.pengurus",
+  "appName": "LASMURA Pengurus",
+  "webDir": "www",
+  "server": {
+    "url": "GANTI_DENGAN_URL_WEB_APP_ANDA/exec",
+    "cleartext": false,
+    "allowNavigation": ["script.google.com", "*.googleusercontent.com", "*.google.com", "fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "*.openstreetmap.org", "*.basemaps.cartocdn.com", "server.arcgisonline.com"]
+  },
+  "android": { "backgroundColor": "#E1AD01", "allowMixedContent": false }
+}
