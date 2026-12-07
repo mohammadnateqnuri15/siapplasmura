@@ -3,7 +3,7 @@
   "appName": "SIAPP LASMURA",
   "webDir": "www",
   "server": {
-    "url": "https://script.google.com/macros/s/AKfycbz_TGtwJswUxt32AkImTuP5tsTr4n6P4nwDUdMSKhRXWaRoxvvOw3Q8wRjXlhA2Eq4L/exec",
+    "url": "https://script.google.com/macros/s/AKfycbz_TGtwJswUxt32AkImTuP5tsTr4n6P4nwDUdMSKhRXWaRoxvvOw3Q8wRjXlhA2Eq4L/exec?page=home",
     "cleartext": false,
     "allowNavigation": ["script.google.com", "*.googleusercontent.com", "*.google.com", "fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "*.openstreetmap.org", "*.basemaps.cartocdn.com", "server.arcgisonline.com"]
   },
