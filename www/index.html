@@ -1,7 +1,19 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LASMURA</title>
-<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#E1AD01;font-family:sans-serif;color:#2b1d00;text-align:center;padding:24px}
+<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#E1AD01;font-family:sans-serif;color:#2b1d00;text-align:center;padding:24px;box-sizing:border-box}
 button{margin-top:16px;padding:14px 28px;border:0;border-radius:14px;background:#2b1d00;color:#F2C21F;font-weight:700;font-size:16px}</style></head>
 <body><h2>LASMURA</h2><p>Tidak dapat memuat aplikasi.<br>Periksa koneksi internet Anda.</p>
-<button onclick="location.reload()">Coba Lagi</button></body></html>
+<button onclick="cobaLagi()">Coba Lagi</button>
+<script>
+  // Alamat web app resmi. Harus sama dengan server.url di capacitor.config.json.
+  var URL_APP = 'https://script.google.com/macros/s/AKfycbz_TGtwJswUxt32AkImTuP5tsTr4n6P4nwDUdMSKhRXWaRoxvvOw3Q8wRjXlhA2Eq4L/exec?page=home';
+  function cobaLagi() {
+    if (window.LasmuraAndroid && window.LasmuraAndroid.refresh) {
+      window.LasmuraAndroid.refresh(URL_APP);  // lewat jembatan native (MainActivity.java)
+    } else {
+      location.href = URL_APP;                 // cadangan bila jembatan tidak ada
+    }
+  }
+</script>
+</body></html>
