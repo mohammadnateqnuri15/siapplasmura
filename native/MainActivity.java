@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.webkit.WebView;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
 import com.getcapacitor.BridgeActivity;
@@ -19,6 +20,15 @@ public class MainActivity extends BridgeActivity {
   }
 
   private class Saver {
+    // Muat ulang manual: buka lagi alamat web app (hanya host Google Apps Script). Cache tidak dikosongkan agar aset statis Google tetap cepat.
+    @JavascriptInterface
+    public void refresh(final String url) {
+      runOnUiThread(() -> {
+        WebView w = getBridge().getWebView();
+        if (url != null && url.startsWith("https://script.google.com/")) w.loadUrl(url); else w.reload();
+      });
+    }
+
     @JavascriptInterface
     public void saveFile(String name, String mime, String base64) {
       String msg;
