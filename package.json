@@ -1,6 +1,6 @@
 {
   "name": "lasmura-pengurus-app",
-  "version": "1.15.1",
+  "version": "1.16.0",
   "private": true,
   "description": "Pembungkus Capacitor untuk web app Database Pengurus DPP LASMURA",
   "dependencies": {
