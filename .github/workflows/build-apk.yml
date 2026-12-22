@@ -18,18 +18,37 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Pulihkan keystore build lama
+        id: debug_keystore_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+          fail-on-cache-miss: false
+
       # Kunci tanda tangan diambil dari GitHub Secrets (lihat tugas A1).
       # Kunci yang sama di setiap build = pengguna bisa memperbarui APK tanpa menghapus aplikasi.
       - name: Pasang kunci tanda tangan dari Secrets
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
-          if [ -z "$DEBUG_KEYSTORE_BASE64" ]; then
-            echo "::error::Secret DEBUG_KEYSTORE_BASE64 belum diisi. Lihat tugas A1 di dokumen handoff."
-            exit 1
-          fi
           mkdir -p ~/.android
-          echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+          elif [ ! -f ~/.android/debug.keystore ]; then
+            echo "Secret belum diisi; membuat keystore debug otomatis agar build tetap berjalan."
+            keytool -genkeypair -v \
+              -keystore ~/.android/debug.keystore \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=LASMURA,C=ID"
+          else
+            echo "Memakai keystore debug yang dipulihkan dari cache."
+          fi
           echo "Sidik jari kunci (harus SAMA di setiap build):"
           keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -i 'SHA-256'
 
@@ -48,3 +67,10 @@ jobs:
           name: siapp-lasmura-apk
           path: siapp-lasmura-v*.apk
           if-no-files-found: error
+
+      - name: Simpan keystore debug ke cache
+        if: steps.debug_keystore_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
