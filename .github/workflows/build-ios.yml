@@ -1,0 +1,32 @@
+name: Build iOS (tanpa tanda tangan)
+on:
+  workflow_dispatch: {}
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: bash setup-ios.sh
+
+      - name: Build
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Bungkus menjadi IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr siapp-lasmura-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siapp-lasmura-ios
+          path: siapp-lasmura-unsigned.ipa
+          if-no-files-found: error
