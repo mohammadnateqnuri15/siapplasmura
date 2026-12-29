@@ -9,6 +9,7 @@ import android.util.Base64;
 import android.webkit.WebView;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import java.io.OutputStream;
 
@@ -17,6 +18,19 @@ public class MainActivity extends BridgeActivity {
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     getBridge().getWebView().addJavascriptInterface(new Saver(), "LasmuraAndroid");
+
+    // Tombol Kembali: mundur di dalam aplikasi, lalu ke Beranda; tidak pernah menutup aplikasi.
+    getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+      @Override
+      public void handleOnBackPressed() {
+        WebView w = getBridge().getWebView();
+        String url = w.getUrl();
+        String home = getBridge().getServerUrl();
+        if (w.canGoBack()) w.goBack();
+        else if (home != null && (url == null || !url.contains("page=home"))) w.loadUrl(home);
+        else Toast.makeText(MainActivity.this, "Anda sudah di Beranda", Toast.LENGTH_SHORT).show();
+      }
+    });
   }
 
   private class Saver {
